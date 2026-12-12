@@ -1,169 +1,260 @@
 <!DOCTYPE html>
 <html lang="">
-	<head>
-		<meta charset="utf-8" />
-		<title>TIP histoire</title>
-	</head>
-	<body>
-		<header>
-			<div>TIP - Jeu d'histoire sur Lausanne</div>
-			<div><a href="sources.html">Sources</a></div>
-		</header>
-		<main id="app">
-			<div class="home" v-if="homeShown">
-				<div v-if="endShown">
-					Vous avez eu {{ score }} bonne réponse cette partie!
-				</div>
-				<button @click="showGame">Commencer le jeu</button>
+
+<head>
+	<meta charset="utf-8" />
+	<title>TIP histoire</title>
+</head>
+
+<body>
+	<header>
+		<div class="title">
+			<h1>TIP - Jeu d'histoire sur Lausanne</h1>
+		</div>
+
+	</header>
+	<main id="app">
+		<div class="home" v-if="homeShown">
+			<div v-if="endShown">
+				Vous avez eu {{ score }} bonne réponse cette partie!
 			</div>
-			<div class="game" v-else>
-				<div class="score">Score: {{ score }}</div>
-				<div class="questionArea">
-					<img
-						class="image"
-						v-if="card.image"
-						:src="'./files/images/' + card.image"
-					/>
-					<div class="question">{{ card.question }}</div>
+			<button @click="showGame">Commencer le jeu</button>
+			<a href="sources.html" class="sourceLink">Consulter les sources</a>
+			<div class="authors">
+				Auteurs: Sidney Geiser, Alban Segalen, Bastien Segalen,
+				Diego Teixeira Nunes
+			</div>
+		</div>
+		<div class="game" v-else>
+			<div class="imageArea"><img class="image" v-if="card.image" :src="'./files/images/' + card.image" /></div>
+			<div class="questionArea">
+				<div class="score">Votre score: {{ score }}</div>
+				<div class="question" v-if="!answerRevealed">{{ card.question }}</div>
+				<div class="answerStatus" v-if="answerRevealed">
+					{{ correctAnswer ? "Bonne réponse!" : "Mauvaise réponse" }}
+				</div>
+				<div class="question" v-if="answerRevealed">
+					{{card.explanation}}
 				</div>
 				<div class="answers" v-if="!answerRevealed">
 					<div v-for="answer, idx in card.answers" class="answer">
-						<button
-							@click="answerQuestion(idx)"
-							:disabled="answerRevealed"
-						>
+						<button @click="answerQuestion(idx)" :disabled="answerRevealed">
 							{{ answer.text }}
 						</button>
 					</div>
 				</div>
 				<div class="explanationArea">
-					<div v-if="answerRevealed">
-						{{ correctAnswer ? "Bonne réponse!" : "Mauvaise réponse"
-						}}
-					</div>
-					<div class="explanation" v-if="answerRevealed">
-						{{card.explanation}}
-					</div>
 					<button v-if="answerRevealed" @click="nextQuestion">
 						{{ isEnd ? "Fin" : "Question suivante" }}
 					</button>
 				</div>
 			</div>
-		</main>
-		<footer></footer>
-	</body>
+		</div>
+	</main>
+	<footer></footer>
+</body>
 
-	<script type="module">
-		import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
-		import json from "./files/questions.json" with { type: "json" };
+<script type="module">
+	import { createApp } from "https://unpkg.com/vue@3/dist/vue.esm-browser.js";
+	import json from "./files/questions.json" with { type: "json" };
 
-		createApp({
-			data() {
-				return {
-					homeShown: true,
-					endShown: false,
-					correctAnswer: false,
-					answerRevealed: false,
-					currentQuestion: 0,
-					score: 0,
-				};
-			},
-			computed: {
-				isEnd(){
-					return this.currentQuestion + 1 == json.length
-				}
-			},
-			methods: {
-				async showGame() {
-					//TODO: components?
-					this.homeShown = false;
-					this.endShown = false;
-					this.answerRevealed = false,
+	createApp({
+		data() {
+			return {
+				homeShown: true,
+				endShown: false,
+				correctAnswer: false,
+				answerRevealed: false,
+				currentQuestion: 0,
+				score: 0,
+			};
+		},
+		computed: {
+			isEnd() {
+				return this.currentQuestion + 1 == json.length
+			}
+		},
+		methods: {
+			async showGame() {
+				//TODO: components?
+				this.homeShown = false;
+				this.endShown = false;
+				this.answerRevealed = false,
 					this.score = 0;
-					this.currentQuestion = 0;
+				this.currentQuestion = 0;
 
-					this.card = json[this.currentQuestion];
-				},
-				endGame(){
-					this.homeShown = true;
-					this.endShown = true;
-				},
-				answerQuestion(answerIdx){
-					//check if the answer is correct
-					this.correctAnswer = answerIdx == json[this.currentQuestion].correctAnswer;
-					if (answerIdx == json[this.currentQuestion].correctAnswer) this.score++;
-					this.answerRevealed = true;
-				},
-				nextQuestion(){
-					if (this.isEnd) return this.endGame();
-
-					this.answerRevealed = false;
-					this.currentQuestion++;
-					this.card = json[this.currentQuestion];
-				}
+				this.card = json[this.currentQuestion];
 			},
-		}).mount("#app");
-	</script>
+			endGame() {
+				this.homeShown = true;
+				this.endShown = true;
+			},
+			answerQuestion(answerIdx) {
+				//check if the answer is correct
+				this.correctAnswer = answerIdx == json[this.currentQuestion].correctAnswer;
+				if (answerIdx == json[this.currentQuestion].correctAnswer) this.score++;
+				this.answerRevealed = true;
+			},
+			nextQuestion() {
+				if (this.isEnd) return this.endGame();
 
-	<style>
-		header {
-			display: flex;
-			justify-content: space-between;
-		}
+				this.answerRevealed = false;
+				this.currentQuestion++;
+				this.card = json[this.currentQuestion];
+			}
+		},
+	}).mount("#app");
+</script>
 
-		.home {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-		}
+<style>
+	:root {
+		--background: #d7d3da;
+		--text: #0d5c63;
+		--action: #8390fa;
+		--title: #44a1a0;
+		--other: #78cdd7;
+	}
 
-		.home button {
-			padding: 10px;
-			font-size: 18px;
-		}
+	header {
+		display: flex;
+		justify-content: space-between;
+	}
 
-		.questionArea {
-			display: flex;
-			justify-content: space-around;
-			align-items: center;
-		}
+	.title {
+		margin: auto;
+		border: solid 1px var(--other);
+		padding: 10px;
+	}
 
-		.question {
-			font-size: 35px;
-			font-weight: bold;
-		}
+	body {
+		margin: 20px;
+		background-color: var(--background);
+	}
 
-		.score {
-			font-size: 18px;
-		}
+	button {
+		background-color: var(--action);
+		color: var(--background);
+		border: solid 1px var(--other);
+		border-radius: 10px;
+	}
 
-		.answers {
-			display: grid;
-			grid-template-columns: 50% 50%;
-		}
+	button:hover {
+		background-color: var(--background);
+		color: var(--action);
+	}
 
-		.answer {
-			margin: 10px auto 10px auto;
-		}
+	.home {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin-top: 20px;
+	}
 
-		.answer button {
-			font-size: 25px;
-			padding: 10px;
-			width: 350px;
-			height: 130px;
-		}
+	.home button {
+		padding: 10px;
+		font-size: 18px;
+	}
 
-		.explanationArea {
-			text-align: center;
-		}
+	.home .sourceLink {
+		margin-top: 20px;
+		color: var(--action);
+	}
 
-		.explanation {
-			font-size: 18px;
-		}
+	.home .sourceLink:hover {
+		color: var(--background);
+		background-color: var(--action);
+	}
 
-		.explanationArea button {
-			padding: 10px;
-			font-size: 18px;
-		}
-	</style>
+	.home .authors {
+		margin-top: 20px;
+		border-top: var(--other);
+	}
+
+	.game {
+		display: flex;
+		margin-top: 20px;
+	}
+
+	.imageArea {
+		width: 40%;
+		height: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	.image {
+		width: auto;
+		height: 100%;
+	}
+
+	.questionArea {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-around;
+		height: 400px;
+		width: 60%;
+	}
+
+	.question {
+		display: flex;
+		font-size: 35px;
+		font-weight: bold;
+		background-color: #0d5c63;
+		justify-content: center;
+		align-items: center;
+		color: #fffffa;
+		height: 100%;
+	}
+
+	.answerStatus {
+		margin: 10px;
+		padding: 10px;
+		background-color: var(--background);
+		border: solid 5px var(--other);
+		color: var(--text);
+		font-size: 25px;
+		text-align: center;
+	}
+
+	.score {
+		font-size: 25px;
+		color: var(--text);
+		background-color: var(--other);
+		margin: 10px;
+		padding: 10px;
+		text-align: center;
+
+	}
+
+	.answers {
+		display: grid;
+		grid-template-columns: 50% 50%;
+	}
+
+	.answer {
+		margin: 10px auto 10px auto;
+	}
+
+	.answer button {
+		font-size: 25px;
+		padding: 10px;
+		width: 350px;
+		height: 130px;
+	}
+
+	.explanationArea {
+		text-align: center;
+	}
+
+	.explanation {
+		font-size: 18px;
+	}
+
+	.explanationArea button {
+		padding: 10px;
+		font-size: 18px;
+		margin-top: 20px;
+	}
+</style>
+
 </html>
