@@ -19,7 +19,6 @@
 				Vous avez eu {{ score }} bonne réponse cette partie!
 			</div>
 			<button @click="showGame">Commencer le jeu</button>
-			<a href="sources.html" class="sourceLink">Consulter les sources</a>
 			<div class="authors">
 				Auteurs: Sidney Geiser, Alban Segalen, Bastien Segalen,
 				Diego Teixeira Nunes
@@ -48,6 +47,41 @@
 						{{ isEnd ? "Fin" : "Question suivante" }}
 					</button>
 				</div>
+			</div>
+		</div>
+		<div class="gridTitle">Sources</div>
+		<div class="grid">
+			<div class="cell">
+				<div class="name">Flon</div>
+				<button onclick="window.open('./files/pdf/flon.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Cathédrale</div>
+				<button onclick="window.open('./files/pdf/cathedrale.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Chateau St-Maire</div>
+				<button onclick="window.open('./files/pdf/chateau.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Tour de l'Ale</div>
+				<button onclick="window.open('./files/pdf/tour_ale.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Place de la Palud</div>
+				<button onclick="window.open('./files/pdf/place_palud.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Gare</div>
+				<button onclick="window.open('./files/pdf/gare.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Tribunal fédéral</div>
+				<button onclick="window.open('./files/pdf/tribunal.pdf')">Ouvrir</button>
+			</div>
+			<div class="cell">
+				<div class="name">Place de la Riponne</div>
+				<button onclick="window.open('./files/pdf/riponne.pdf')">Ouvrir</button>
 			</div>
 		</div>
 	</main>
@@ -254,6 +288,40 @@
 		padding: 10px;
 		font-size: 18px;
 		margin-top: 20px;
+	}
+
+	.gridTitle {
+		font-size: 22px;
+		text-align: center;
+		margin: auto;
+		margin-top: 20px;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 25% 25% 25% 25%;
+		margin-top: 20px;
+	}
+
+	.cell {
+		border: solid 1px var(--other);
+		background-color: var(--background);
+		color: var(--text);
+		height: 150px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.cell .name {
+		font-size: 20px;
+		text-align: center;
+	}
+
+	.cell button {
+		padding: 10px;
+		font-size: 18px;
+		margin: 20px;
 	}
 </style>
 
